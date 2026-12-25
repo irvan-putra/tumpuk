@@ -19,7 +19,7 @@ That is all of it. Everything else described below is a plan, not a feature.
 
 ## Local first, with Zotero as the destination
 
-tumpuk keeps its own store on the device: SQLite, no account, no login, and it works with the network off. Zotero stays the library it already is, on the desktop, and tumpuk reads and writes it over Zotero's local API at `http://localhost:23119/api/`. Reads need no authentication; writes, from Zotero 10 on, use a local API key the user grants at runtime. No zotero.org account and no web API key are involved.
+tumpuk keeps its own store on the device: SQLite, no account, no login, and it works with the network off. Zotero stays the library it already is, on the desktop, and tumpuk reads and writes it over Zotero's local API at `http://localhost:23119/api/`, either on the same machine or over a private tailnet through a forwarder running on the desktop. Reads need no authentication; writes, from Zotero 10 on, use a local API key the user grants at runtime. No zotero.org account and no web API key are involved.
 
 ### Why this and not a fork of Zotero for Android
 
@@ -28,7 +28,7 @@ Zotero for Android is an account client. Its build fixes the server: `app/build.
 What choosing this costs, plainly:
 
 - Reading a file is not a cost. tumpuk hands it to [Tengok](https://github.com/irvan-putra/tengok) over an intent, `ACTION_VIEW` with a content URI, which Tengok already accepts for any type, and falls back to the system viewer when Tengok is not installed. Annotation is the part that is genuinely missing: Tengok reads a PDF page by page and does not mark it up.
-- Zotero's local API needs desktop Zotero running on the same machine, so the bridge is a pull or a push the user triggers, not a background sync. On a phone away from that desktop, tumpuk's own store is the whole library.
+- The local API is served on localhost, and Zotero's own documentation says not to forward the port or expose it externally. Reaching it from a phone that is not the desktop therefore needs a forwarder on the desktop inside a private network, a tailnet with `tailscale serve` or a small local proxy, and never the public internet. The bridge is still a pull or a push the user triggers, not a background sync, and on a phone with neither the desktop nor the tailnet reachable, tumpuk's own store is the whole library.
 
 ## Where the data lives
 
