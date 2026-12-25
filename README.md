@@ -27,7 +27,7 @@ Zotero for Android is an account client. Its build fixes the server: `app/build.
 
 What choosing this costs, plainly:
 
-- The fork would have brought a PDF reader and an annotator for free. Without it, opening a PDF is the device's own viewer until tumpuk has a reason to build one.
+- Reading a file is not a cost. tumpuk hands it to [Tengok](https://github.com/irvan-putra/tengok) over an intent, `ACTION_VIEW` with a content URI, which Tengok already accepts for any type, and falls back to the system viewer when Tengok is not installed. Annotation is the part that is genuinely missing: Tengok reads a PDF page by page and does not mark it up.
 - Zotero's local API needs desktop Zotero running on the same machine, so the bridge is a pull or a push the user triggers, not a background sync. On a phone away from that desktop, tumpuk's own store is the whole library.
 
 ## Where the data lives
