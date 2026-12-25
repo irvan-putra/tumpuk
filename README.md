@@ -13,30 +13,38 @@ The roadmap is the [issue list](https://github.com/irvan-putra/tumpuk/issues): o
 ## What exists today
 
 - This README, [LICENSE](LICENSE) and [AI-DECLARATION.md](AI-DECLARATION.md).
-- Six open issues, which are the roadmap: the Zotero Android client as the base, importing a list of sources, the open-access sweep, the paywalled list you hand to someone, the who-owes record, and sources that are not papers.
+- Six open issues, which are the roadmap: the local store and the import format, importing a list of sources, the open-access sweep, the paywalled list you hand to someone, the who-owes record, and sources that are not papers.
 
 That is all of it. Everything else described below is a plan, not a feature.
 
-## The base: Zotero's Android client, with desktop Zotero kept as the library
+## Local first, with Zotero as the destination
 
-tumpuk is built on [Zotero for Android](https://github.com/zotero/zotero-android), the official Kotlin client, not on the desktop codebase. Desktop Zotero stays the library: it keeps the items, the attachments and the sync, and tumpuk reaches that library over Zotero's own web API, the way the official client already does.
+tumpuk keeps its own store on the device: SQLite, no account, no login, and it works with the network off. Zotero stays the library it already is, on the desktop, and tumpuk reads and writes it over Zotero's local API at `http://localhost:23119/api/`. Reads need no authentication; writes, from Zotero 10 on, use a local API key the user grants at runtime. No zotero.org account and no web API key are involved.
 
-Why this base and not the desktop one:
+### Why this and not a fork of Zotero for Android
 
-- The desktop app is a large XUL and JavaScript codebase. Forking it means maintaining all of it, forever, and every upstream change becomes a merge.
-- The Android client is one Gradle app module in Kotlin, and it already syncs a Zotero library over the API and reads and annotates PDFs. What tumpuk adds is small and sits on top of that.
-- The library stays where the items already are. Anyone with desktop Zotero keeps it, and tumpuk changes nothing about it.
+Zotero for Android is an account client. Its build fixes the server: `app/build.gradle.kts` sets `BASE_API_URL` to `https://api.zotero.org`, and nothing in that repository uses a local endpoint (checked 2026-12-25). A fork would inherit exactly that, so tumpuk would need zotero.org to see its own items, metadata would live on Zotero's servers, attachments would download on demand, and the phone would be a window onto an account rather than a library of its own.
 
-This is the shape pantau took with [ActivityWatch's Android app](https://github.com/irvan-putra/pantau): upstream is the base, upstream keeps the credit, and this repository carries its own name, icon and package id, `com.vanipy.tumpuk`.
+What choosing this costs, plainly:
 
-The base is not free. The Android client pulls eight upstream repositories as git submodules (`reader`, `note-editor`, `translators`, `translation/translate`, `utilities`, `bundled-styles`, `locales`, `document-worker`). Following the pantau precedent they will be vendored as plain folders rather than submodules, so a clone needs no submodule step.
+- The fork would have brought a PDF reader and an annotator for free. Without it, opening a PDF is the device's own viewer until tumpuk has a reason to build one.
+- Zotero's local API needs desktop Zotero running on the same machine, so the bridge is a pull or a push the user triggers, not a background sync. On a phone away from that desktop, tumpuk's own store is the whole library.
+
+## Where the data lives
+
+The shape tumpuk follows, taken from the app-data decision already made for the other apps:
+
+- **Backup** to Google Drive, append-only where the storage allows.
+- **Sync** through DeltaChat, so two devices agree without a server of ours.
+- **Public side** through atproto, for anything meant to be public.
+- **Backup and sync stay independent**, so a deletion that syncs does not also erase the recovery copy.
 
 ## What tumpuk is not
 
-- Not a replacement for Zotero, and not a new sync server. The library is Zotero's, on Zotero's servers or on your own.
+- Not a replacement for Zotero. The library is Zotero's, on the desktop, and tumpuk reads and writes it over the local API.
 - Not a way around a paywall. It looks for copies that are already free to read, and for everything else it records that a person, not a script, has the fetching.
-- Not affiliated with or endorsed by the Zotero project. The Zotero name and logo are trademarks of the Corporation for Digital Scholarship and are not used here.
+- Not built on Zotero's code, and not affiliated with or endorsed by the Zotero project. The Zotero name and logo are trademarks of the Corporation for Digital Scholarship and are not used here.
 
 ## Licensing
 
-AGPL-3.0. Zotero for Android and desktop Zotero are both distributed under AGPLv3, so a client derived from either stays AGPLv3. When upstream code lands here, upstream's own copyright notice and `COPYING` travel with it. [AI-DECLARATION.md](AI-DECLARATION.md) says what in this repository was AI-written.
+AGPL-3.0. No Zotero code is vendored here, so no upstream license decides it; it is the strongest copyleft, and the license this project chose from the start. [AI-DECLARATION.md](AI-DECLARATION.md) says what in this repository was AI-written.
