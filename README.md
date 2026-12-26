@@ -48,3 +48,14 @@ The shape tumpuk follows, taken from the app-data decision already made for the 
 ## Licensing
 
 AGPL-3.0. No Zotero code is vendored here, so no upstream license decides it; it is the strongest copyleft, and the license this project chose from the start. [AI-DECLARATION.md](AI-DECLARATION.md) says what in this repository was AI-written.
+
+## Roadmap
+
+One line per open item, and the line points at the issue that carries it.
+
+- [#1 The local store and the import format](https://github.com/irvan-putra/tumpuk/issues/1)
+- [#2 Import a list of sources](https://github.com/irvan-putra/tumpuk/issues/2)
+- [#3 Find an open-access copy for each item](https://github.com/irvan-putra/tumpuk/issues/3)
+- [#4 Hand a paywalled list to someone who can fetch it](https://github.com/irvan-putra/tumpuk/issues/4)
+- [#5 Track who owes which item](https://github.com/irvan-putra/tumpuk/issues/5)
+- [#6 Hold sources that are not papers](https://github.com/irvan-putra/tumpuk/issues/6)
