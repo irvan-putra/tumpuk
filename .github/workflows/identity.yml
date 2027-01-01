@@ -1,0 +1,19 @@
+name: identity guard
+
+# Every commit a push carries is authored and committed by somebody this repository records.
+#
+# The guard exists once, in cetakan's ci/pre-push-identity.sh, and this check fetches it and runs it
+# over the pushed commits. A local hook can be bypassed by a setting or a flag - core.hooksPath is
+# enough - so this is the backstop that does not depend on a hook being installed at all.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  identity:
+    uses: irvan-putra/cetakan/.github/workflows/identity-guard.yml@cbf66b2408f638965f5726b5345c5fe4c9c84894
+    with:
+      before: ${{ github.event.before }}
